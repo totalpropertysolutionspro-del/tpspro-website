@@ -1,7 +1,7 @@
-# JARVIS Crew — weekly inspection 2026-11-24
+# JARVIS Crew — weekly inspection 2026-12-02
 
 Pages audited: **54** · findings: **6** (0 high / 6 med / 0 low)
-Scout intel: merged (snapshot 2026-11-23)
+Scout intel: merged (snapshot 2026-11-30)
 
 ## MED (6)
 - `commercial-cleaning-albany-ny.html` **meta** → _fixer_ — title 79 chars (band 30-65)
