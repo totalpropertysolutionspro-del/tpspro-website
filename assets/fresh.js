@@ -61,9 +61,9 @@
       note.style.color = 'var(--ok, #1b701b)';
       note.innerHTML = "Thanks — your request is on its way to us. We'll reply within one business day. Need us now? Call <a href=\"tel:+15189487156\" style=\"color:inherit;text-decoration:underline\">(518) 948-7156</a>.";
     } else {
-      note.style.background = 'var(--crit-soft, #f6e3df)';
-      note.style.color = 'var(--crit, #b3402f)';
-      note.innerHTML = "Your email app should have opened with your request. If it didn't, email <a href=\"mailto:" + LEAD_EMAIL + "\" style=\"color:inherit;text-decoration:underline\">" + LEAD_EMAIL + "</a> or call <a href=\"tel:+15189487156\" style=\"color:inherit;text-decoration:underline\">(518) 948-7156</a>.";
+      note.style.background = 'var(--sun-soft, #fbf3dc)';
+      note.style.color = 'var(--ink, #1d2a22)';
+      note.innerHTML = "We opened your email app with your request filled in — just press Send. If nothing opened, email <a href=\"mailto:" + LEAD_EMAIL + "\" style=\"color:inherit;text-decoration:underline\">" + LEAD_EMAIL + "</a> or call <a href=\"tel:+15189487156\" style=\"color:inherit;text-decoration:underline\">(518) 948-7156</a>.";
     }
   }
 
@@ -81,9 +81,12 @@
     }
     var pairs = collect(form);
     var subject = subjectFor(form);
-    track('generate_lead', { form_id: form.id || 'lead_form' });
+    var formId = form.id || 'lead_form';
+    var btn = form.querySelector('button[type="submit"]');
+    track('form_submit_attempt', { form_id: formId });
 
     if (LEAD_ENDPOINT) {
+      if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.textContent); btn.textContent = 'Sending…'; }
       var payload = { subject: subject, page: location.href };
       pairs.forEach(function (p) { payload[p.name] = p.value; });
       fetch(LEAD_ENDPOINT, {
@@ -91,15 +94,28 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function (r) {
-        if (r.ok) { form.reset(); showNote(form, true); }
-        else openMail(form, pairs, subject);
-      }).catch(function () { openMail(form, pairs, subject); });
+        if (r.ok) {
+          // Count the lead only once it has actually been delivered.
+          var go = function () { window.location.href = 'thank-you.html'; };
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { form_id: formId, method: 'web_form', event_callback: go, event_timeout: 1500 });
+            setTimeout(go, 1800);
+          } else { go(); }
+        } else { resetBtn(btn); openMail(form, pairs, subject, formId); }
+      }).catch(function () { resetBtn(btn); openMail(form, pairs, subject, formId); });
     } else {
-      openMail(form, pairs, subject);
+      openMail(form, pairs, subject, formId);
     }
   }
 
-  function openMail(form, pairs, subject) {
+  function resetBtn(btn) {
+    if (btn && btn.getAttribute('data-label')) { btn.disabled = false; btn.textContent = btn.getAttribute('data-label'); }
+  }
+
+  function openMail(form, pairs, subject, formId) {
+    // Fallback only: the visitor's own email app. Tracked separately because
+    // we can't confirm the visitor actually pressed Send.
+    track('lead_email_fallback', { form_id: formId || form.id || 'lead_form' });
     var body = pairs.map(function (p) { return p.label + ': ' + p.value; }).join('\n')
       + '\n\n— Sent from totalpropertysolution.net';
     var href = 'mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
