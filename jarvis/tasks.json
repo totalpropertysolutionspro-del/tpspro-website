@@ -1,47 +1,12 @@
 {
-  "generatedAt": "2026-12-08T22:46:05.877Z",
+  "generatedAt": "2026-12-16T05:22:20.541Z",
   "tasks": [
-    {
-      "page": "commercial-cleaning-albany-ny.html",
-      "sev": "med",
-      "type": "meta",
-      "owner": "fixer",
-      "detail": "title 79 chars (band 30-65)"
-    },
-    {
-      "page": "floor-care.html",
-      "sev": "med",
-      "type": "meta",
-      "owner": "fixer",
-      "detail": "title 74 chars (band 30-65)"
-    },
-    {
-      "page": "janitorial-services.html",
-      "sev": "med",
-      "type": "meta",
-      "owner": "fixer",
-      "detail": "title 76 chars (band 30-65)"
-    },
-    {
-      "page": "office-cleaning.html",
-      "sev": "med",
-      "type": "meta",
-      "owner": "fixer",
-      "detail": "title 74 chars (band 30-65)"
-    },
     {
       "page": "404.html",
       "sev": "med",
       "type": "orphan",
       "owner": "human",
       "detail": "no internal links point here"
-    },
-    {
-      "page": "index.html",
-      "sev": "med",
-      "type": "content-depth",
-      "owner": "content",
-      "detail": "~868 words vs field avg ~1403 — deepen with scope details, FAQs, local specifics"
     }
   ]
 }
