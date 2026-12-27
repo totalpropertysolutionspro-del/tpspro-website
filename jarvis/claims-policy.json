@@ -15,7 +15,7 @@
     },
     {
       "id": "own-crews",
-      "pattern": "\\bown\\s+(in-house\\s+)?(crews?|people|team|employees|staff)\\b",
+      "pattern": "\\bown\\s+((in-house|24/7|albany|experienced|trained|maintenance,?|cleaning|turnover|post-construction|and)\\s+){0,6}(crews?|people|team|employees|staff)\\b",
       "reason": "Some work is done by contract workers. Do not claim all work is by employees.",
       "use_instead": "trained, supervised crews"
     },
